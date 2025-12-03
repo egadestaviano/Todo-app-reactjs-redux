@@ -7,6 +7,7 @@ import { insertTodo, searchTodos } from "../features/TodoSlice.js";
 const Todo = () => {
   const [newTodoText, setNewTodoText] = useState("");
   const [newTodoDueDate, setNewTodoDueDate] = useState("");
+  const [newTodoPriority, setNewTodoPriority] = useState("medium"); // low, medium, high
   const [searchTerm, setSearchTerm] = useState("");
   const [filter, setFilter] = useState("all"); // all, active, completed
   const dispatch = useDispatch();
@@ -20,10 +21,12 @@ const Todo = () => {
           date: Date.now(),
           updated: Date.now(),
           dueDate: newTodoDueDate || null,
+          priority: newTodoPriority,
         })
       );
       setNewTodoText(""); // Clear the input after adding the todo
       setNewTodoDueDate(""); // Clear the due date input
+      setNewTodoPriority("medium"); // Reset priority to default
     }
   };
 
@@ -51,6 +54,16 @@ const Todo = () => {
           value={newTodoDueDate}
           onChange={(e) => setNewTodoDueDate(e.target.value)}
         />
+        <select
+          id="addTodoPriority"
+          className="p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+          value={newTodoPriority}
+          onChange={(e) => setNewTodoPriority(e.target.value)}
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
         <button
           className="p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 transition flex items-center justify-center"
           onClick={handleAddTodoClick}
