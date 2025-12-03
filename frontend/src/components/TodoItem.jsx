@@ -19,6 +19,7 @@ const TodoItem = ({ todo, index = 0 }) => { // Default value for index
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(todo.title);
   const [editDueDate, setEditDueDate] = useState(todo.dueDate || "");
+  const [editPriority, setEditPriority] = useState(todo.priority || "medium");
 
   const markCompleted = (todo) => {
     dispatch(
@@ -42,6 +43,7 @@ const TodoItem = ({ todo, index = 0 }) => { // Default value for index
         date: todo.date,
         updated: Date.now(),
         dueDate: editDueDate || null,
+        priority: editPriority,
       })
     );
     setIsEditing(false);
@@ -82,6 +84,15 @@ const TodoItem = ({ todo, index = 0 }) => { // Default value for index
               value={editDueDate}
               onChange={(e) => setEditDueDate(e.target.value)}
             />
+            <select
+              className="p-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              value={editPriority}
+              onChange={(e) => setEditPriority(e.target.value)}
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
             <div className="flex space-x-2 mt-2 sm:mt-0">
               <button
                 className="text-sm bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-300 transition"
@@ -109,6 +120,13 @@ const TodoItem = ({ todo, index = 0 }) => { // Default value for index
               updated : {new Date(todo.updated).toLocaleString("id-ID")}
               {todo.dueDate && (
                 <span> | due : {new Date(todo.dueDate).toLocaleDateString("id-ID")}</span>
+              )}
+              {todo.priority && (
+                <span> | priority : 
+                  <span className={`font-bold ${todo.priority === "high" ? "text-red-500" : todo.priority === "medium" ? "text-yellow-500" : "text-green-500"}`}>
+                    {todo.priority}
+                  </span>
+                </span>
               )}
             </p>
           </span>
