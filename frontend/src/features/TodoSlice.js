@@ -1,6 +1,10 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+// Configure axios baseURL
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+axios.defaults.timeout = import.meta.env.VITE_API_TIMEOUT || 120000;
+
 // Async Thunks
 export const getAllTodos = createAsyncThunk("todos/getAllTodos", async () => {
   try {
